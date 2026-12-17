@@ -293,7 +293,7 @@ def draw():
                      wobble=0.012), crust_lt)
     # shaded underside crescent so the loaf feels round, not flat
     cv.poly(blob_pts(506, 268, 296, 150, droop=92, bulge=30, flat=6,
-                     wobble=0.012), mix(crust, crust_dk, 0.45))
+                     wobble=0.012), mix(crust, crust_dk, 0.72))
     cv.poly(blob_pts(498, 250, 300, 152, droop=90, bulge=38, flat=8,
                      wobble=0.012), crust)
     cv.poly(blob_pts(470, 216, 258, 128, droop=66, bulge=44, flat=16,
