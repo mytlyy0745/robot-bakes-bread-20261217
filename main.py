@@ -443,10 +443,15 @@ def draw():
     cv.ellipse(512, 638, 34, 20, cream)
     cv.ellipse(512, 654, 22, 13, hx('#f28b82'))           # tongue
     cv.arc(512, 614, 52, math.pi * 0.12, math.pi * 0.88, 13, navy, ry=44)
-    # sweat drop of effort, flying off
-    cv.poly([(770, 500), (752, 536), (788, 536)], hx('#7fcbe8'))
-    cv.circle(770, 538, 18, hx('#7fcbe8'))
-    cv.circle(764, 532, 5, flour)
+    # sweat drops of effort, flying off the left temple into clear wall
+    # space (kept away from the shelf utensils so the gag reads instantly),
+    # one smaller trailing drop arcing back toward the head
+    for dx, dy, dr in ((224, 472, 19), (256, 496, 11)):
+        cv.poly([(dx - dr * 0.9, dy - dr * 1.7),
+                 (dx - dr * 0.85, dy + dr * 0.35),
+                 (dx + dr * 0.85, dy + dr * 0.35)], hx('#7fcbe8'))
+        cv.circle(dx, dy + dr * 0.35, dr, hx('#7fcbe8'))
+        cv.circle(dx - dr * 0.32, dy + dr * 0.1, max(2.5, dr * 0.28), flour)
 
     # hands gripping the loaf's underside (drawn over the crust)
     for (hx_, hy, flip) in ((318, 392, -1), (706, 446, 1)):
